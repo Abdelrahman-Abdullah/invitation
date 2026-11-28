@@ -77,7 +77,7 @@ const icons = {
 
 function Opening({ phase, onOpen }) {
   return (
-    <div className={`opening ${phase}`} role="dialog" aria-label="دعوة خاصة">
+    <div className={`opening is-${phase}`} role="dialog" aria-label="دعوة خاصة">
       <div className="env-wrap">
         <p className="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
         <div className="env">
