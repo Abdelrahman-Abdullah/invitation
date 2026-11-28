@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 const MAPS_URL = 'https://maps.app.goo.gl/TsrReGB65W12oUBq7'
-const TARGET = new Date(2026, 11, 7, 0, 0, 0) // 7 Dec 2026, local time (start of the day)
+const TARGET = new Date(2026, 11, 7, 0, 0, 0) // 7 Dec 2026, start of day, guest's local time
 const nf = new Intl.NumberFormat('ar-EG')
 
-// All-day event: Isha time varies, so the time is stated in the description instead.
+// All-day event: Isha time varies, so "after Isha" lives in the description.
 const CAL_URL =
   'https://calendar.google.com/calendar/render?' +
   new URLSearchParams({
@@ -15,15 +15,18 @@ const CAL_URL =
     details: 'نتشرف بحضوركم ومشاركتنا فرحة عقد قران عبدالرحمن وإيمان.\nالموعد: عقب صلاة العشاء.\nالموقع: ' + MAPS_URL,
   }).toString()
 
-function Divider() {
-  return (
-    <div className="divider" aria-hidden="true">
-      <span /><i /><span />
-    </div>
-  )
-}
+const Star = ({ size = 18 }) => (
+  <svg className="star" viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
+    <path d="M20 2l5 10 11-3-3 11 9 5-9 5 3 11-11-3-5 10-5-10-11 3 3-11-9-5 9-5-3-11 11 3z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    <circle cx="20" cy="20" r="3.5" fill="currentColor" />
+  </svg>
+)
 
-function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
+const Divider = () => (
+  <div className="divider" aria-hidden="true"><span /><Star /><span /></div>
+)
+
+function Reveal({ as: Tag = 'div', className = '', children }) {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
   useEffect(() => {
@@ -31,11 +34,11 @@ function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
     if (!el || !('IntersectionObserver' in window)) return setShown(true)
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setShown(true); io.disconnect() }
-    }, { threshold: 0.15 })
+    }, { threshold: 0.12 })
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  return <Tag ref={ref} className={`reveal ${shown ? 'in' : ''} ${className}`} {...rest}>{children}</Tag>
+  return <Tag ref={ref} className={`reveal ${shown ? 'in' : ''} ${className}`}>{children}</Tag>
 }
 
 function useCountdown() {
@@ -51,28 +54,18 @@ function useCountdown() {
 
 function Countdown() {
   const c = useCountdown()
-  if (c.done)
-    return <p className="celebrate">اليوم يوم الفرحة، بارك الله لنا ولكم ✦</p>
+  if (c.done) return <p className="celebrate">اليوم يوم الفرحة، بارك الله لنا ولكم</p>
   const items = [['الأيام', c.d], ['الساعات', c.h], ['الدقائق', c.m], ['الثواني', c.s]]
   return (
     <div className="count" role="timer" aria-label="العد التنازلي">
       {items.map(([label, v]) => (
-        <div className="count-box" key={label}>
-          <b>{nf.format(v)}</b>
+        <div className="count-item" key={label}>
+          <b key={v}>{nf.format(v)}</b>
           <span>{label}</span>
         </div>
       ))}
     </div>
   )
-}
-
-const Icon = ({ d }) => (
-  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
-)
-const icons = {
-  date: <Icon d={<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>} />,
-  place: <Icon d={<><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></>} />,
-  time: <Icon d={<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>} />,
 }
 
 function Opening({ phase, onOpen }) {
@@ -81,11 +74,11 @@ function Opening({ phase, onOpen }) {
       <div className="env-wrap">
         <p className="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
         <div className="env">
-          <div className="env-card"><span>عبدالرحمن &amp; إيمان</span></div>
           <div className="env-back" />
+          <div className="env-card"><Star size={22} /><span>عبدالرحمن &amp; إيمان</span></div>
           <div className="env-front" />
           <div className="env-flap" />
-          <div className="seal" aria-hidden="true">✦</div>
+          <div className="seal" aria-hidden="true"><Star size={22} /></div>
         </div>
         <p className="private">دعوة خاصة</p>
         <button className="btn" onClick={onOpen} disabled={phase !== 'closed'}>افتح الدعوة</button>
@@ -103,7 +96,7 @@ export default function App() {
 
   const open = () => {
     setPhase('opening')
-    setTimeout(() => { setPhase('open'); window.scrollTo(0, 0) }, 1600)
+    setTimeout(() => { setPhase('open'); window.scrollTo(0, 0) }, 2300)
   }
 
   return (
@@ -112,25 +105,27 @@ export default function App() {
       {phase !== 'closed' && (
         <main className="page">
           <section className="hero">
-            <span className="float f1" aria-hidden="true">✦</span>
-            <span className="float f2" aria-hidden="true">❁</span>
-            <p className="eyebrow rise d1">بكل الحب والسرور</p>
-            <p className="lead rise d2">نتشرف بدعوتكم لمشاركتنا فرحة عقد قراننا</p>
-            <Divider />
-            <h1 className="names rise d3">
-              <span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span>
-            </h1>
-            <Divider />
-            <p className="scroll-hint" aria-hidden="true">⌄</p>
+            <div className="frame">
+              <span className="float f1" aria-hidden="true"><Star size={22} /></span>
+              <span className="float f2" aria-hidden="true"><Star size={16} /></span>
+              <p className="eyebrow rise d1">بكل الحب والسرور</p>
+              <p className="lead rise d2">نتشرف بدعوتكم لمشاركتنا<br />فرحة عقد قراننا</p>
+              <Divider />
+              <h1 className="names rise d3">
+                <span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span>
+              </h1>
+              <Divider />
+              <p className="date-line rise d4">الاثنين ٧ ديسمبر ٢٠٢٦</p>
+            </div>
           </section>
 
           <Reveal as="section" className="sec">
             <h2>عقد القران</h2>
-            <div className="details">
-              <div className="card">{icons.date}<h3>التاريخ</h3><p>الاثنين، ٧ ديسمبر ٢٠٢٦</p></div>
-              <div className="card">{icons.place}<h3>المكان</h3><p>مسجد السلام</p></div>
-              <div className="card">{icons.time}<h3>الموعد</h3><p>عقب صلاة العشاء</p></div>
-            </div>
+            <dl className="details">
+              <div><dt>التاريخ</dt><dd>الاثنين، ٧ ديسمبر ٢٠٢٦</dd></div>
+              <div><dt>المكان</dt><dd>مسجد السلام</dd></div>
+              <div><dt>الموعد</dt><dd>عقب صلاة العشاء</dd></div>
+            </dl>
           </Reveal>
 
           <Reveal as="section" className="sec">
@@ -140,18 +135,22 @@ export default function App() {
 
           <Reveal as="section" className="sec">
             <h2>الموقع</h2>
-            <p className="place">مسجد السلام</p>
-            <p className="muted">يسعدنا أن نلقاكم في بيت من بيوت الله، فتكتمل بحضوركم الفرحة.</p>
-            <a className="btn" href={MAPS_URL} target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة</a>
-            <a className="btn ghost" href={CAL_URL} target="_blank" rel="noopener noreferrer">أضف المناسبة إلى تقويمك</a>
+            <div className="panel">
+              <p className="place">مسجد السلام</p>
+              <p className="muted">يسعدنا أن نلقاكم في بيت من بيوت الله، فتكتمل بحضوركم الفرحة.</p>
+              <a className="btn" href={MAPS_URL} target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة</a>
+              <a className="btn ghost" href={CAL_URL} target="_blank" rel="noopener noreferrer">أضف المناسبة إلى تقويمك</a>
+            </div>
           </Reveal>
 
           <Reveal as="footer" className="sec closing">
-            <Divider />
-            <p className="lead">حضوركم يتمم فرحتنا، ودعواتكم تزيدها بركة.</p>
-            <p className="lead">نسأل الله أن يبارك لنا ويجمع بيننا في خير.</p>
-            <p className="names small"><span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span></p>
-            <p className="bloom" aria-hidden="true">❁</p>
+            <div className="frame">
+              <Divider />
+              <p className="lead">حضوركم يتمم فرحتنا،<br />ودعواتكم تزيدها بركة.</p>
+              <p className="lead">نسأل الله أن يبارك لنا<br />ويجمع بيننا في خير.</p>
+              <p className="names small"><span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span></p>
+              <Divider />
+            </div>
           </Reveal>
         </main>
       )}
