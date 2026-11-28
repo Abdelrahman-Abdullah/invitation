@@ -49,7 +49,7 @@ dd{font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.5;color:var(--plum)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}.reveal.in{opacity:1;transform:none}
 .rise{opacity:0;animation:rise 1.3s var(--ease) forwards}.d1{animation-delay:.15s}
 /* opening */
-.opening{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:var(--pat),radial-gradient(ellipse at 50% 35%,#f6f1fc,var(--lav2));padding:20px;transition:opacity .9s ease 1.5s}
+.opening{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#f6f1fc,var(--lav2));padding:20px;transition:opacity .9s ease 1.5s}
 .opening::before{content:"";position:absolute;inset:14px;border:1px solid rgba(176,141,76,.55);border-radius:20px;pointer-events:none}
 .opening::after{content:"";position:absolute;inset:21px;border:1px solid rgba(176,141,76,.22);border-radius:14px;pointer-events:none}
 .opening.is-opening{opacity:0;pointer-events:none}

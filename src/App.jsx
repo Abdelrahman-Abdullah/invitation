@@ -85,11 +85,11 @@ function Opening({ phase, onOpen }) {
         <p className="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
         <div className="env">
           <div className="env-back" />
-          <div className="env-card"><Star size={22} /><span>عبدالرحمن &amp; إيمان</span></div>
+          <div className="env-card"><span>عبدالرحمن &amp; إيمان</span></div>
           <svg className="env-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stopColor="#e6d8b8" /><stop offset="1" stopColor="#f2e8d0" /></linearGradient>
-              <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stopColor="#e6d8b8" /><stop offset="1" stopColor="#f2e8d0" /></linearGradient>
+              <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stopColor="#c4b5e0" /><stop offset="1" stopColor="#ddd2ee" /></linearGradient>
+              <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stopColor="#c4b5e0" /><stop offset="1" stopColor="#ddd2ee" /></linearGradient>
               <linearGradient id="gB" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stopColor="#f3e9d3" /><stop offset="1" stopColor="#fbf6ea" /></linearGradient>
             </defs>
             <path d="M0 0L150 112L0 200Z" fill="url(#gL)" {...edge} />
@@ -102,7 +102,7 @@ function Opening({ phase, onOpen }) {
             <defs><linearGradient id="gF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fbf6ea" /><stop offset="1" stopColor="#efe4cc" /></linearGradient></defs>
             <path d="M0 0H300L150 112Z" fill="url(#gF)" {...edge} />
           </svg>
-          <div className="seal" aria-hidden="true"><Star size={26} /></div>
+          <div className="seal" aria-hidden="true" />
         </div>
         <p className="private">دعوة خاصة</p>
         <button className="btn" onClick={onOpen} disabled={phase !== 'closed'}>افتح الدعوة</button>
