@@ -22,6 +22,15 @@ const Star = ({ size = 18 }) => (
   </svg>
 )
 
+const Rosette = ({ size = 84, spin }) => (
+  <svg className={`rosette ${spin ? 'spin' : ''}`} viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth=".9">
+    <circle cx="50" cy="50" r="48" /><circle cx="50" cy="50" r="44" strokeOpacity=".5" />
+    <rect x="17" y="17" width="66" height="66" /><rect x="17" y="17" width="66" height="66" transform="rotate(45 50 50)" />
+    <circle cx="50" cy="50" r="24" /><circle cx="50" cy="50" r="13" strokeOpacity=".7" />
+    <path d="M50 26l5 19 19 5-19 5-5 19-5-19-19-5 19-5z" fill="currentColor" fillOpacity=".25" />
+  </svg>
+)
+
 const Divider = () => (
   <div className="divider" aria-hidden="true"><span /><Star /><span /></div>
 )
@@ -104,51 +113,56 @@ export default function App() {
       {phase !== 'open' && <Opening phase={phase} onOpen={open} />}
       {phase !== 'closed' && (
         <main className="page">
-          <section className="hero">
-            <div className="frame">
-              <span className="float f1" aria-hidden="true"><Star size={22} /></span>
-              <span className="float f2" aria-hidden="true"><Star size={16} /></span>
-              <p className="eyebrow rise d1">بكل الحب والسرور</p>
-              <p className="lead rise d2">نتشرف بدعوتكم لمشاركتنا<br />فرحة عقد قراننا</p>
-              <Divider />
-              <h1 className="names rise d3">
+          <section className="band dark hero">
+            <div className="arch rise d1">
+              <Rosette spin />
+              <p className="eyebrow">بكل الحب والسرور</p>
+              <p className="lead">نتشرف بدعوتكم لمشاركتنا<br />فرحة عقد قراننا</p>
+              <h1 className="names gold">
                 <span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span>
               </h1>
               <Divider />
-              <p className="date-line rise d4">الاثنين ٧ ديسمبر ٢٠٢٦</p>
+              <p className="date-line">الاثنين ٧ ديسمبر ٢٠٢٦</p>
             </div>
           </section>
 
-          <Reveal as="section" className="sec">
-            <h2>عقد القران</h2>
-            <dl className="details">
-              <div><dt>التاريخ</dt><dd>الاثنين، ٧ ديسمبر ٢٠٢٦</dd></div>
-              <div><dt>المكان</dt><dd>مسجد السلام</dd></div>
-              <div><dt>الموعد</dt><dd>عقب صلاة العشاء</dd></div>
-            </dl>
-          </Reveal>
-
-          <Reveal as="section" className="sec">
-            <h2>العد التنازلي</h2>
-            <Countdown />
-          </Reveal>
-
-          <Reveal as="section" className="sec">
-            <h2>الموقع</h2>
-            <div className="panel">
-              <p className="place">مسجد السلام</p>
-              <p className="muted">يسعدنا أن نلقاكم في بيت من بيوت الله، فتكتمل بحضوركم الفرحة.</p>
-              <a className="btn" href={MAPS_URL} target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة</a>
-              <a className="btn ghost" href={CAL_URL} target="_blank" rel="noopener noreferrer">أضف المناسبة إلى تقويمك</a>
+          <Reveal as="section" className="band paper">
+            <div className="inner">
+              <h2>عقد القران</h2>
+              <dl className="details">
+                <div><dt>التاريخ</dt><dd>الاثنين، ٧ ديسمبر ٢٠٢٦</dd></div>
+                <div><dt>المكان</dt><dd>مسجد السلام</dd></div>
+                <div><dt>الموعد</dt><dd>عقب صلاة العشاء</dd></div>
+              </dl>
             </div>
           </Reveal>
 
-          <Reveal as="footer" className="sec closing">
-            <div className="frame">
-              <Divider />
+          <Reveal as="section" className="band dark">
+            <div className="inner">
+              <h2>العد التنازلي</h2>
+              <Countdown />
+            </div>
+          </Reveal>
+
+          <Reveal as="section" className="band paper">
+            <div className="inner">
+              <h2>الموقع</h2>
+              <div className="panel">
+                <Rosette size={56} />
+                <p className="place">مسجد السلام</p>
+                <p className="muted">يسعدنا أن نلقاكم في بيت من بيوت الله، فتكتمل بحضوركم الفرحة.</p>
+                <a className="btn" href={MAPS_URL} target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة</a>
+                <a className="btn ghost" href={CAL_URL} target="_blank" rel="noopener noreferrer">أضف المناسبة إلى تقويمك</a>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal as="footer" className="band dark closing">
+            <div className="arch">
+              <Rosette size={64} />
               <p className="lead">حضوركم يتمم فرحتنا،<br />ودعواتكم تزيدها بركة.</p>
               <p className="lead">نسأل الله أن يبارك لنا<br />ويجمع بيننا في خير.</p>
-              <p className="names small"><span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span></p>
+              <p className="names small gold"><span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span></p>
               <Divider />
             </div>
           </Reveal>
