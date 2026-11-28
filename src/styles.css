@@ -58,13 +58,8 @@ dd{font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.5;color:var(--plum)}
 .private{font-size:1.5rem;color:var(--deep)}
 .env{position:relative;width:min(340px,84vw);aspect-ratio:3/2;perspective:900px;margin-block:10px;filter:drop-shadow(0 16px 20px rgba(84,70,124,.22))}
 .env>*{position:absolute;inset:0}
-.env-back{background:linear-gradient(180deg,#cbbde4,#b9a8d9);border-radius:10px}
 .env-card{background:linear-gradient(180deg,#fffdf8,#f8f0df);color:var(--plum);border:1px solid rgba(176,141,76,.7);border-radius:6px;outline:1px solid rgba(176,141,76,.3);outline-offset:-5px;margin:9px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:2;transition:transform 1.2s var(--ease) .7s}
 .env-card span{font-family:Amiri,serif;font-size:clamp(1.2rem,5.5vw,1.55rem);font-weight:700}
-.env-front{z-index:3;border-radius:10px;background:linear-gradient(135deg,transparent 49.3%,rgba(176,141,76,.9) 49.5%,#f7efdd 50.2%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49.3%,rgba(176,141,76,.9) 49.5%,#f7efdd 50.2%) right/50% 100% no-repeat,linear-gradient(0deg,#f7efdd 0 0) bottom/100% 22% no-repeat}
-.env-front::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(176,141,76,.55);border-radius:6px}
-.env-flap{z-index:4;background:linear-gradient(180deg,#fbf5e8,#efe4cc);clip-path:polygon(0 0,100% 0,50% 60%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform 1s var(--ease) .2s,z-index 0s .6s}
-.env-flap::after{content:"";position:absolute;inset:0;border-top:1px solid rgba(176,141,76,.7)}
 .seal{z-index:5;inset:auto;top:60%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e8b8,#c2a15f 58%,#9a7a3c);border:1px solid #ecd99c;box-shadow:0 3px 8px rgba(84,70,124,.3);display:grid;place-items:center;transition:opacity .4s ease,transform .6s var(--ease)}
 .seal .star{color:#5a4514}
 .is-opening .env-flap{transform:rotateX(180deg);z-index:1}
@@ -72,16 +67,16 @@ dd{font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.5;color:var(--plum)}
 .is-opening .env-card{transform:translateY(-62%) scale(1.05)}
 
 /* outer card v2: monogram wax seal, halo, label */
-.halo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.3;pointer-events:none;z-index:-1}
-.halo svg{width:min(430px,112vw);height:auto}
 .env{width:min(350px,86vw)}
 .env .env-label{inset:auto 0 9% 0;z-index:4;text-align:center;font:400 1.05rem Amiri,serif;color:var(--gold-d);line-height:1.4}
-.env .seal{top:59%;width:70px;height:70px;margin:-35px 0 0 -35px;gap:3px;grid-auto-flow:column;align-content:center;justify-content:center;box-shadow:0 0 0 4px rgba(236,217,156,.45),0 0 0 5px rgba(154,122,60,.4),0 6px 12px rgba(84,70,124,.3)}
 .seal::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(90,69,20,.5);border-radius:50%}
-.seal b{font:700 1.7rem/1 Amiri,serif;color:#4a3910;position:relative}
-.seal i{width:4px;height:4px;background:#4a3910;transform:rotate(45deg);opacity:.7;position:relative}
-.env-card .star{margin-bottom:2px}
-.env-front::before{content:"";position:absolute;inset-inline:0;bottom:0;height:22%;border-top:1px solid rgba(176,141,76,.5);border-radius:0 0 10px 10px;pointer-events:none}
+/* outer card v3: SVG envelope */
+.env-back{background:linear-gradient(180deg,#d9cdee,#c5b6e1);border-radius:10px}
+.env svg{display:block;width:100%;height:100%;overflow:visible}
+.env-front{z-index:3;border-radius:10px}
+.env-flap{z-index:4;transform-origin:50% 0;transition:transform 1s var(--ease) .2s,z-index 0s .6s}
+.env .seal{top:56%;width:66px;height:66px;margin:-33px 0 0 -33px;box-shadow:0 0 0 4px rgba(236,217,156,.45),0 0 0 5px rgba(154,122,60,.4),0 6px 12px rgba(84,70,124,.3)}
+.seal .star{color:#4a3910}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes tick{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.reveal,.rise{opacity:1;transform:none}}

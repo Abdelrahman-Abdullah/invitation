@@ -78,18 +78,31 @@ function Countdown() {
 }
 
 function Opening({ phase, onOpen }) {
+  const edge = { stroke: 'rgba(176,141,76,.8)', strokeWidth: '.8', strokeLinejoin: 'round' }
   return (
     <div className={`opening is-${phase}`} role="dialog" aria-label="دعوة خاصة">
       <div className="env-wrap">
-        <span className="halo" aria-hidden="true"><Rosette size={420} spin /></span>
         <p className="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
         <div className="env">
           <div className="env-back" />
           <div className="env-card"><Star size={22} /><span>عبدالرحمن &amp; إيمان</span></div>
-          <div className="env-front" />
+          <svg className="env-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stopColor="#e6d8b8" /><stop offset="1" stopColor="#f2e8d0" /></linearGradient>
+              <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stopColor="#e6d8b8" /><stop offset="1" stopColor="#f2e8d0" /></linearGradient>
+              <linearGradient id="gB" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stopColor="#f3e9d3" /><stop offset="1" stopColor="#fbf6ea" /></linearGradient>
+            </defs>
+            <path d="M0 0L150 112L0 200Z" fill="url(#gL)" {...edge} />
+            <path d="M300 0L150 112L300 200Z" fill="url(#gR)" {...edge} />
+            <path d="M0 200L150 100L300 200Z" fill="url(#gB)" {...edge} />
+            <rect x=".4" y=".4" width="299.2" height="199.2" rx="10" fill="none" {...edge} />
+          </svg>
           <div className="env-label" aria-hidden="true">عقد القران</div>
-          <div className="env-flap" />
-          <div className="seal" aria-hidden="true"><b>ع</b><i /><b>ا</b></div>
+          <svg className="env-flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="gF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fbf6ea" /><stop offset="1" stopColor="#efe4cc" /></linearGradient></defs>
+            <path d="M0 0H300L150 112Z" fill="url(#gF)" {...edge} />
+          </svg>
+          <div className="seal" aria-hidden="true"><Star size={26} /></div>
         </div>
         <p className="private">دعوة خاصة</p>
         <button className="btn" onClick={onOpen} disabled={phase !== 'closed'}>افتح الدعوة</button>
