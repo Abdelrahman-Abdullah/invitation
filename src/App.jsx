@@ -91,25 +91,52 @@ const foilStops = (
   </>
 )
 
+// Monogram initials, in this order: alef (Eman) then ain (Abdelrahman). Change here to customise.
+const MONO = ['ا', 'ع']
+
+const Mono = ({ dx = 0, dy = 0, fill, cut }) => (
+  <g transform={`translate(${dx} ${dy})`} fill={fill} fontFamily="Amiri, serif" fontWeight="700" textAnchor="middle">
+    <text x="43" y="52" fontSize="42">{MONO[1]}</text>
+    <text x="54" y="66" fontSize="46" stroke={cut} strokeWidth={cut ? 1.3 : 0} paintOrder="stroke">{MONO[0]}</text>
+  </g>
+)
+
 function WaxSeal() {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true">
       <defs>
-        <radialGradient id="wx" cx=".35" cy=".28" r=".9">
-          <stop offset="0" stopColor="#f8edc9" /><stop offset=".42" stopColor="#dcc182" /><stop offset=".8" stopColor="#b48f4e" /><stop offset="1" stopColor="#8a6a2e" />
+        <radialGradient id="wx" cx=".35" cy=".26" r=".95">
+          <stop offset="0" stopColor="#f9efcd" /><stop offset=".4" stopColor="#ddc283" /><stop offset=".78" stopColor="#b08a49" /><stop offset="1" stopColor="#7f6028" />
         </radialGradient>
-        <radialGradient id="dish" cx=".6" cy=".7" r=".9">
-          <stop offset="0" stopColor="#ecd698" /><stop offset="1" stopColor="#a88442" />
+        <radialGradient id="dish" cx=".62" cy=".72" r=".95">
+          <stop offset="0" stopColor="#d9bd7b" /><stop offset="1" stopColor="#9a773a" />
         </radialGradient>
+        <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff4cf" /><stop offset=".5" stopColor="#ecd493" /><stop offset="1" stopColor="#c9a559" />
+        </linearGradient>
+        <filter id="bevel" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="b" />
+          <feSpecularLighting in="b" surfaceScale="4" specularConstant=".75" specularExponent="24" lightingColor="#fff6d8" result="sp">
+            <fePointLight x="18" y="10" z="70" />
+          </feSpecularLighting>
+          <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2" />
+          <feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0" />
+        </filter>
+        <radialGradient id="shine" cx=".3" cy=".22" r=".45"><stop offset="0" stopColor="#fff" stopOpacity=".5" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
       </defs>
-      <path d={WAX} fill="url(#wx)" />
-      <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,246,214,.75)" strokeWidth="1" transform="translate(-.5 -.5)" />
-      <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(88,62,18,.4)" strokeWidth="1" transform="translate(.6 .7)" />
-      <circle cx="50" cy="50" r="31" fill="url(#dish)" />
-      <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(88,62,18,.5)" strokeWidth=".8" transform="translate(.4 .5)" />
-      <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,246,214,.7)" strokeWidth=".7" transform="translate(-.4 -.4)" />
-      <circle cx="50" cy="50" r="34.6" fill="none" stroke="rgba(88,62,18,.5)" strokeWidth="1.5" strokeDasharray=".1 3.2" strokeLinecap="round" />
-      <circle cx="50" cy="50" r="22" fill="none" stroke="rgba(88,62,18,.28)" strokeWidth=".7" />
+      <g filter="url(#bevel)">
+        <path d={WAX} fill="url(#wx)" />
+        <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,246,214,.7)" strokeWidth="1" transform="translate(-.5 -.5)" />
+        <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(80,56,16,.42)" strokeWidth="1" transform="translate(.6 .7)" />
+        <circle cx="50" cy="50" r="31" fill="url(#dish)" />
+        <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(80,56,16,.55)" strokeWidth=".9" transform="translate(.4 .5)" />
+        <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,246,214,.65)" strokeWidth=".7" transform="translate(-.4 -.4)" />
+        <circle cx="50" cy="50" r="34.6" fill="none" stroke="rgba(80,56,16,.5)" strokeWidth="1.5" strokeDasharray=".1 3.2" strokeLinecap="round" />
+      </g>
+      <Mono dx=".9" dy="1.1" fill="rgba(60,40,8,.6)" />
+      <Mono dx="-.5" dy="-.6" fill="rgba(255,248,222,.9)" />
+      <Mono fill="url(#ink)" cut="rgba(110,82,30,.6)" />
+      <ellipse cx="34" cy="26" rx="17" ry="9" fill="url(#shine)" transform="rotate(-28 34 26)" />
     </svg>
   )
 }
@@ -127,14 +154,22 @@ function Opening({ phase, onOpen }) {
             <defs>
               <clipPath id="rr"><rect width="300" height="200" rx="10" /></clipPath>
               <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="200">{foilStops}</linearGradient>
-              <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stopColor="#b9a6da" /><stop offset=".6" stopColor="#d3c6ea" /><stop offset="1" stopColor="#e3d9f2" /></linearGradient>
-              <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stopColor="#b9a6da" /><stop offset=".6" stopColor="#d3c6ea" /><stop offset="1" stopColor="#e3d9f2" /></linearGradient>
+              <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stopColor="#b09cd4" /><stop offset=".6" stopColor="#cdbfe8" /><stop offset="1" stopColor="#e0d5f1" /></linearGradient>
+              <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stopColor="#b09cd4" /><stop offset=".6" stopColor="#cdbfe8" /><stop offset="1" stopColor="#e0d5f1" /></linearGradient>
               <linearGradient id="gB" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stopColor="#ecdfc2" /><stop offset="1" stopColor="#fbf6e9" /></linearGradient>
               <linearGradient id="lite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".22" /><stop offset=".55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#3c2a5c" stopOpacity=".14" /></linearGradient>
               <filter id="grain" x="0" y="0" width="100%" height="100%">
                 <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" stitchTiles="stitch" />
-                <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .4  0 0 0 .1 0" />
+                <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .4  0 0 0 .15 0" />
               </filter>
+              <filter id="fiber" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".014 .75" numOctaves="2" seed="8" />
+                <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .4  0 0 0 .1 0" />
+              </filter>
+              <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0">
+                <stop offset="0" stopColor="#fff6d6" stopOpacity="0" /><stop offset=".2" stopColor="#fff6d6" stopOpacity=".95" /><stop offset=".38" stopColor="#fff6d6" stopOpacity="0" />
+                <stop offset=".66" stopColor="#fff6d6" stopOpacity="0" /><stop offset=".82" stopColor="#fff6d6" stopOpacity=".95" /><stop offset="1" stopColor="#fff6d6" stopOpacity="0" />
+              </linearGradient>
               <path id="dm" d="M0-2.6L2.6 0 0 2.6-2.6 0Z" />
             </defs>
             <g clipPath="url(#rr)">
@@ -142,8 +177,11 @@ function Opening({ phase, onOpen }) {
               <path d="M300 0L150 104L300 200Z" fill="url(#gR)" {...edge} />
               <path d="M0 200L150 104L300 200Z" fill="url(#gB)" {...edge} />
               <rect width="300" height="200" fill="#fff" filter="url(#grain)" />
+              <rect width="300" height="200" fill="#fff" filter="url(#fiber)" />
               <rect width="300" height="200" fill="url(#lite)" />
+              <path d="M0 0L150 104L300 0M0 200L150 104L300 200" fill="none" stroke="rgba(60,40,90,.2)" strokeWidth="2.2" transform="translate(0 1.5)" />
             </g>
+            <path d="M0 0L150 104L300 0M0 200L150 104L300 200" fill="none" stroke="url(#glint)" strokeWidth=".9" />
             <rect x="9" y="9" width="282" height="182" rx="5" fill="none" stroke="url(#foil)" strokeWidth=".5" />
             <rect x=".4" y=".4" width="299.2" height="199.2" rx="10" fill="none" {...edge} />
             {[[9, 9], [291, 9], [9, 191], [291, 191]].map(([x, y]) => <use key={x + '-' + y} href="#dm" x={x} y={y} fill="url(#foil)" />)}
@@ -152,11 +190,13 @@ function Opening({ phase, onOpen }) {
           <svg className="env-flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="foil2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="200">{foilStops}</linearGradient>
-              <linearGradient id="gF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="1" stopColor="#f1e5cb" /></linearGradient>
+              <linearGradient id="gF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fffbf1" /><stop offset="1" stopColor="#efe2c6" /></linearGradient>
+              <linearGradient id="glint2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0"><stop offset="0" stopColor="#fff6d6" stopOpacity="0" /><stop offset=".25" stopColor="#fff6d6" stopOpacity=".95" /><stop offset=".45" stopColor="#fff6d6" stopOpacity="0" /><stop offset=".6" stopColor="#fff6d6" stopOpacity="0" /><stop offset=".78" stopColor="#fff6d6" stopOpacity=".95" /><stop offset="1" stopColor="#fff6d6" stopOpacity="0" /></linearGradient>
               <filter id="blur" x="-5%" y="-5%" width="110%" height="120%"><feGaussianBlur stdDeviation="2.6" /></filter>
             </defs>
             <path d="M0 4H300L150 120Z" fill="rgba(60,40,90,.32)" filter="url(#blur)" />
             <path d="M0 0H300L150 116Z" fill="url(#gF)" stroke="url(#foil2)" strokeWidth=".8" strokeLinejoin="round" />
+            <path d="M0 0H300L150 116Z" fill="none" stroke="url(#glint2)" strokeWidth=".9" strokeLinejoin="round" />
             <path d="M17 9H283L150 105Z" fill="none" stroke="url(#foil2)" strokeWidth=".5" strokeLinejoin="round" />
           </svg>
           <div className="seal" aria-hidden="true"><WaxSeal /></div>
