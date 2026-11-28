@@ -81,13 +81,15 @@ function Opening({ phase, onOpen }) {
   return (
     <div className={`opening is-${phase}`} role="dialog" aria-label="دعوة خاصة">
       <div className="env-wrap">
+        <span className="halo" aria-hidden="true"><Rosette size={420} spin /></span>
         <p className="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
         <div className="env">
           <div className="env-back" />
           <div className="env-card"><Star size={22} /><span>عبدالرحمن &amp; إيمان</span></div>
           <div className="env-front" />
+          <div className="env-label" aria-hidden="true">عقد القران</div>
           <div className="env-flap" />
-          <div className="seal" aria-hidden="true"><Star size={22} /></div>
+          <div className="seal" aria-hidden="true"><b>ع</b><i /><b>ا</b></div>
         </div>
         <p className="private">دعوة خاصة</p>
         <button className="btn" onClick={onOpen} disabled={phase !== 'closed'}>افتح الدعوة</button>
