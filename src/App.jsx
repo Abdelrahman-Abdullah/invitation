@@ -113,7 +113,7 @@ export default function App() {
       {phase !== 'open' && <Opening phase={phase} onOpen={open} />}
       {phase !== 'closed' && (
         <main className="page">
-          <section className="band dark hero">
+          <section className="band lav hero">
             <div className="arch rise d1">
               <Rosette spin />
               <p className="eyebrow">بكل الحب والسرور</p>
@@ -157,7 +157,7 @@ export default function App() {
             </div>
           </Reveal>
 
-          <Reveal as="footer" className="band dark closing">
+          <Reveal as="footer" className="band lav closing">
             <div className="arch">
               <Rosette size={64} />
               <p className="lead">حضوركم يتمم فرحتنا،<br />ودعواتكم تزيدها بركة.</p>
