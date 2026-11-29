@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
+import { SoundIcon } from './Ornaments.jsx'
 
 // A closed arch (same shape as the invitation frame). Its two doors swing open onto the page.
-export default function Opening({ phase, onOpen }) {
+export default function Opening({ phase, onOpen, muted, onToggleSound }) {
   const btn = useRef(null)
   useEffect(() => { btn.current?.focus({ preventScroll: true }) }, [])
 
@@ -18,6 +19,9 @@ export default function Opening({ phase, onOpen }) {
           <button ref={btn} className="btn" onClick={onOpen} disabled={phase !== 'closed'}>افتح الدعوة</button>
         </div>
       </div>
+      <button type="button" className="sound-toggle" onClick={onToggleSound} aria-pressed={!muted} aria-label={muted ? 'تشغيل الصوت' : 'كتم الصوت'}>
+        <SoundIcon on={!muted} />
+      </button>
     </div>
   )
 }

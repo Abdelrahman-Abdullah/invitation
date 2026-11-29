@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCountdown } from '../hooks.js'
+import { Star } from './Ornaments.jsx'
 
 const nf = new Intl.NumberFormat('ar-EG')
 
@@ -24,9 +25,18 @@ function Flip({ value }) {
   )
 }
 
-export default function Countdown() {
+export default function Countdown({ day = 'before' }) {
   const c = useCountdown()
-  if (c.done) return <p className="celebrate">اليوم يوم الفرحة، بارك الله لنا ولكم</p>
+  if (day === 'today') {
+    return (
+      <div className="today">
+        <Star size={22} />
+        <p className="today-word">اليوم</p>
+        <p className="celebrate">بارك الله لنا ولكم</p>
+      </div>
+    )
+  }
+  if (day === 'after') return <p className="celebrate">جزاكم الله خيرًا على مشاركتنا فرحتنا ودعواتكم</p>
   const items = [['الأيام', c.d], ['الساعات', c.h], ['الدقائق', c.m], ['الثواني', c.s]]
   return (
     <div className="count" role="timer" aria-label="العد التنازلي">

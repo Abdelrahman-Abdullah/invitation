@@ -170,8 +170,8 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
 .foot-b { left: 0; transform: scaleX(-1); }
 
 /* ───────── Motion ───────── */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 1.3s var(--ease), transform 1.3s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
+.reveal { opacity: 0; transform: perspective(900px) rotateX(-6deg) translateY(18px); transform-origin: 50% 0; box-shadow: inset 0 16px 14px -16px rgba(74, 61, 54, .22); transition: opacity 1.3s var(--ease), transform 1.5s var(--ease), box-shadow 1.5s var(--ease); }
+.reveal.in { opacity: 1; transform: none; box-shadow: inset 0 0 0 0 rgba(74, 61, 54, 0); }
 .rise { opacity: 0; animation: rise 1.4s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 1s); }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -278,3 +278,43 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
 @keyframes flipOut { to { transform: rotateX(-90deg); opacity: 0; } }
 @keyframes flipIn { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .f-out { display: none; } .f-in { animation: none; } }
+
+/* ───────── More touches ───────── */
+/* 1. one-time gold shimmer over the names, after they are written */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero .names span {
+    background: linear-gradient(100deg, var(--ink) 42%, #d9bd82 50%, var(--ink) 58%) 100% 0 / 260% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    animation: write var(--wl, 1.7s) var(--ease-io) both, shimmer 2.4s var(--ease-io) both;
+    animation-delay: var(--wd, 0s), calc(var(--wd, 0s) + var(--wl, 1.7s) + .5s);
+  }
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* 2. the page slowly moves from day to evening while scrolling */
+.mood { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--progress, 0) * .9); background: linear-gradient(180deg, #f2e4d8, #e9d3c8); }
+
+/* 3. florals lean toward the pointer (independent `rotate` property, so scroll drift and sway are untouched) */
+.drift-a { rotate: calc(var(--mx, 0) * 2.2deg); transition: rotate .9s var(--ease); }
+.drift-b { rotate: calc(var(--mx, 0) * -2.2deg); transition: rotate .9s var(--ease); }
+
+/* 5. small icon above each section title */
+.sec-icon { display: block; margin: 0 auto 10px; opacity: .9; }
+
+/* 7. sound toggle on the opening screen */
+.sound-toggle { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; margin-left: -20px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--gold-d); cursor: pointer; transition: background .4s, color .4s; z-index: 4; }
+.sound-toggle:hover { background: rgba(184, 151, 90, .12); }
+.sound-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* 8. the day itself */
+.today { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.today-word { font: 400 clamp(3.2rem, 16vw, 5.5rem)/1.2 Amiri, serif; color: var(--gold-d); }
+.today .star { width: 22px; height: 22px; }
+.today-badge { display: inline-block; margin-inline-end: 10px; padding: 0 12px; border: 1px solid var(--gold); border-radius: 999px; font: 500 .8rem/1.8 Tajawal, sans-serif; color: var(--gold-d); vertical-align: middle; }
+.band.festive { background: radial-gradient(ellipse 70% 60% at 50% 0, rgba(184, 151, 90, .16), transparent 75%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; }
+  .hero .names span { animation: none; }
+  .drift-a, .drift-b { rotate: none; transition: none; }
+}

@@ -90,3 +90,26 @@ export function Thread() {
     </div>
   )
 }
+
+const ICONS = {
+  dome: <><path d="M4 26H28M7 26V19a9 9 0 0 1 18 0v7M16 10V5M14 7h4" /><path d="M13 26v-4a3 3 0 0 1 6 0v4" /></>,
+  crescent: <><path d="M22 6A11 11 0 1 0 22 26 9 9 0 1 1 22 6Z" /><path d="M25 8.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" /></>,
+  pin: <><path d="M16 28S7 19.5 7 13a9 9 0 0 1 18 0c0 6.5-9 15-9 15Z" /><circle cx="16" cy="13" r="3" /></>,
+}
+
+export function SectionIcon({ name }) {
+  return (
+    <svg className="sec-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" fill="none" stroke="var(--gold)" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      {ICONS[name]}
+    </svg>
+  )
+}
+
+export function SoundIcon({ on }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" />
+      {on ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /> : <path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5" />}
+    </svg>
+  )
+}

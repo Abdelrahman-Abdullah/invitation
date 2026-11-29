@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { EVENT, MAPS_URL, WAZE_URL, APPLE_MAPS_URL, GOOGLE_CAL_URL, downloadIcs } from './config.js'
-import { reducedMotion, useScrollVar } from './hooks.js'
+import { reducedMotion, useScrollVar, usePointerLean, useDayPhase } from './hooks.js'
 import Reveal from './components/Reveal.jsx'
 import Countdown from './components/Countdown.jsx'
 import Opening from './components/Opening.jsx'
-import { ArchFrame, Divider, Sprig, Thread } from './components/Ornaments.jsx'
+import { ArchFrame, Divider, SectionIcon, Sprig, Thread } from './components/Ornaments.jsx'
 import { downloadStoryCard } from './storyCard.js'
+import { playOpenSound } from './sound.js'
+
+const HEADINGS = { before: 'العد التنازلي', today: 'يوم الفرحة', after: 'شكرًا لكم' }
 
 
 // `write`: the names are revealed right-to-left, as if being written by hand.
@@ -19,13 +22,18 @@ const Names = ({ as: Tag = 'p', className = '', write = false }) => (
 
 export default function App() {
   const [phase, setPhase] = useState('closed') // closed -> opening -> open
+  const [muted, setMuted] = useState(false)
+  const day = useDayPhase()
   useScrollVar(phase !== 'closed')
+  usePointerLean(phase !== 'closed')
 
   useEffect(() => {
     document.body.style.overflow = phase === 'open' ? '' : 'hidden'
   }, [phase])
 
   const open = () => {
+    if (!muted) playOpenSound()
+    try { navigator.vibrate?.([14, 120, 22]) } catch { /* optional */ }
     setPhase('opening')
     setTimeout(() => { setPhase('open'); window.scrollTo(0, 0) }, reducedMotion() ? 200 : 2600)
   }
@@ -48,8 +56,8 @@ export default function App() {
 
   return (
     <>
-      {phase !== 'closed' && <Thread />}
-      {phase !== 'open' && <Opening phase={phase} onOpen={open} />}
+      {phase !== 'closed' && <><div className="mood" aria-hidden="true" /><Thread /></>}
+      {phase !== 'open' && <Opening phase={phase} onOpen={open} muted={muted} onToggleSound={() => setMuted((m) => !m)} />}
       {phase !== 'closed' && (
         <main className={`page`}>
           <section className="hero">
@@ -61,7 +69,7 @@ export default function App() {
                 <p className="lead rise" style={{ '--d': 1.2 }}>نتشرف بدعوتكم لمشاركتنا<br />فرحة عقد قراننا</p>
                 <Names as="h1" write />
                 <div className="rise" style={{ '--d': 3.9 }}><Divider /></div>
-                <p className="date-line rise" style={{ '--d': 4.1 }}>{EVENT.dateShort}</p>
+                <p className="date-line rise" style={{ '--d': 4.1 }}>{day === 'today' && <b className="today-badge">اليوم</b>}{EVENT.dateShort}</p>
               </div>
               <div className="drift drift-a" aria-hidden="true"><Sprig className="sway" /></div>
               <div className="drift drift-b" aria-hidden="true"><Sprig className="sway alt" /></div>
@@ -89,6 +97,7 @@ export default function App() {
 
           <Reveal as="section" className="band tint">
             <div className="inner wide">
+              <SectionIcon name="dome" />
               <h2>عقد القران</h2>
               <dl className="details">
                 <div><dt>التاريخ</dt><dd>{EVENT.dateText}</dd></div>
@@ -98,15 +107,17 @@ export default function App() {
             </div>
           </Reveal>
 
-          <Reveal as="section" className="band">
+          <Reveal as="section" className={`band ${day === 'today' ? 'festive' : ''}`}>
             <div className="inner wide">
-              <h2>العد التنازلي</h2>
-              <Countdown />
+              <SectionIcon name="crescent" />
+              <h2>{HEADINGS[day]}</h2>
+              <Countdown day={day} />
             </div>
           </Reveal>
 
           <Reveal as="section" className="band tint" id="location">
             <div className="inner">
+              <SectionIcon name="pin" />
               <h2>الموقع</h2>
               <div className="panel">
                 <p className="place">{EVENT.place}</p>
