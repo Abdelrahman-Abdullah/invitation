@@ -32,31 +32,41 @@ img { max-width: 100%; }
 .star { color: var(--gold); flex: none; }
 
 /* ───────── Opening ───────── */
-.opening { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; }
-.opening.is-opening { pointer-events: none; }
-.veil {
-  position: absolute; top: 0; bottom: 0; width: 50.3%;
+.opening {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px;
   background: var(--paper), linear-gradient(180deg, var(--cream), var(--ivory));
-  transition: transform 1.5s var(--ease-io) .9s;
-  will-change: transform;
+  transition: opacity 1.1s ease 1.2s;
 }
-.veil-r { right: 0; }
-.veil-l { left: 0; }
-.is-opening .veil-r { transform: translateX(101%); }
-.is-opening .veil-l { transform: translateX(-101%); }
-.opening-frame { position: absolute; inset: 16px; border: 1px solid var(--line); transition: opacity .7s ease; pointer-events: none; }
-.opening-frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(184, 151, 90, .2); }
-.opening-body {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;
-  transition: opacity .8s ease, transform .8s var(--ease);
+.opening.is-opening { opacity: 0; pointer-events: none; }
+.gate {
+  --w: min(88vw, max(440px, 52svh), calc((100svh - 40px) / 1.42));
+  container-type: inline-size; position: relative; overflow: hidden;
+  width: var(--w); aspect-ratio: 1 / 1.42;
+  border: 1px solid var(--line); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 10px 10px;
+  perspective: 1400px; display: grid; place-items: center;
 }
-.is-opening .opening-body { opacity: 0; transform: translateY(-10px); }
-.is-opening .opening-frame { opacity: 0; }
-.bismillah { font-size: clamp(1.35rem, 6vw, 1.9rem); color: var(--gold-d); }
-.monogram { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.opening-names { font: 700 clamp(2.1rem, 9vw, 3rem)/1.4 "Aref Ruqaa", Amiri, serif; color: var(--ink); }
+.gate::after { content: ""; position: absolute; inset: 8px; z-index: 3; pointer-events: none; border: 1px solid rgba(184, 151, 90, .25); border-radius: calc(var(--w) / 2 - 8px) calc(var(--w) / 2 - 8px) 4px 4px; }
+.door {
+  position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 252, 246, .95), rgba(247, 240, 230, .95));
+  backface-visibility: hidden; transition: transform 1.6s var(--ease-io) .5s; will-change: transform;
+}
+.door-r { right: 0; transform-origin: right center; border-left: 1px solid var(--line); }
+.door-l { left: 0; transform-origin: left center; border-right: 1px solid var(--line); }
+.is-opening .door-r { transform: rotateY(110deg); }
+.is-opening .door-l { transform: rotateY(-110deg); }
+.gate-body {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 3.2cqw; width: 100%; padding: 17cqw 6cqw 8cqw; transition: opacity .6s ease;
+}
+.is-opening .gate-body { opacity: 0; }
+.bismillah { font-size: max(1rem, 5.6cqw); color: var(--gold-d); }
+.seal { display: grid; grid-auto-flow: column; gap: 1.4cqw; place-items: center; width: 18cqw; height: 18cqw; border: 1px solid var(--gold); border-radius: 50%; box-shadow: 0 0 0 3px var(--cream), 0 0 0 4px var(--line); font: 700 8cqw/1 "Aref Ruqaa", Amiri, serif; color: var(--gold-d); }
+.seal b { font-weight: 700; }
+.opening-names { font: 700 9cqw/1.4 "Aref Ruqaa", Amiri, serif; color: var(--ink); }
 .opening-names i { font-style: normal; font-family: Amiri, serif; font-weight: 400; color: var(--gold); margin-inline: .15em; }
-.private { font-size: 1.25rem; color: var(--taupe); }
+.private { font-size: max(.95rem, 4.4cqw); color: var(--taupe); }
+.gate .btn { width: 72%; min-height: 48px; margin-top: 2cqw; }
 
 /* ───────── Buttons ───────── */
 .btn {
@@ -81,21 +91,23 @@ img { max-width: 100%; }
 .hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 40px 0 72px; overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255, 252, 246, .95), transparent 72%), radial-gradient(ellipse 60% 40% at 50% 100%, rgba(201, 162, 156, .22), transparent 70%); }
 .frame {
-  --w: min(88vw, 440px);
+  --w: min(88vw, max(440px, 52svh));
+  container-type: inline-size;
   position: relative; width: var(--w);
   border: 1px solid var(--line); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 10px 10px;
   padding: 8px;
 }
 .frame-inner {
   border: 1px solid rgba(184, 151, 90, .25); border-radius: calc(var(--w) / 2 - 8px) calc(var(--w) / 2 - 8px) 4px 4px;
-  padding: clamp(64px, 17vw, 96px) 18px 44px; text-align: center; background: rgba(251, 247, 239, .55);
+  padding: 21cqw 4cqw 10cqw; text-align: center; background: rgba(251, 247, 239, .55);
 }
-.eyebrow { font-size: clamp(1.2rem, 4.6vw, 1.45rem); color: var(--gold-d); }
+.eyebrow { font-size: clamp(1.2rem, 4.6vw, 1.45rem); font-size: max(1.15rem, 5.4cqw); color: var(--gold-d); }
 .lead { font-size: clamp(1.1rem, 4.2vw, 1.35rem); line-height: 2.05; margin-top: 2px; color: var(--taupe); }
-.names { display: flex; flex-direction: column; align-items: center; font: 700 clamp(3rem, 15vw, 4.6rem)/1.25 "Aref Ruqaa", Amiri, serif; color: var(--ink); margin: 16px 0 2px; }
+.names { display: flex; flex-direction: column; align-items: center; font: 700 clamp(3rem, 15vw, 4.6rem)/1.25 "Aref Ruqaa", Amiri, serif; font-size: 17cqw; color: var(--ink); margin: 16px 0 2px; }
+.frame .lead { font-size: max(1.05rem, 4.9cqw); }
 .names em { font: 400 .42em/1 Amiri, serif; color: var(--gold); }
 .names.small { font-size: clamp(2.4rem, 11vw, 3.3rem); margin: 26px 0 4px; }
-.date-line { font-size: 1.2rem; color: var(--gold-d); }
+.date-line { font-size: 1.2rem; font-size: max(1.15rem, 5.2cqw); color: var(--gold-d); }
 .divider { display: flex; align-items: center; gap: 14px; width: min(190px, 62%); margin: 16px auto; }
 .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .divider span:last-child { transform: scaleX(-1); }
@@ -120,7 +132,7 @@ h2 { font-size: clamp(1.9rem, 6.4vw, 2.5rem); margin-bottom: 40px; color: var(--
 h2::after { content: ""; display: block; width: 36px; height: 1px; margin: 14px auto 0; background: var(--gold); }
 
 .ayah { font-size: clamp(1.2rem, 4.6vw, 1.5rem); line-height: 2.2; color: var(--ink); }
-.ayah.big { font-size: clamp(1.9rem, 7.5vw, 2.5rem); font-weight: 700; margin-top: 8px; }
+.ayah.big { font-size: clamp(2rem, 8vw, 2.7rem); margin-top: 8px; }
 .en { font: 300 .9rem/1.8 Montserrat, system-ui, sans-serif; direction: ltr; color: var(--taupe); max-width: 38ch; margin: 10px auto; }
 .ref { color: var(--gold-d); margin: 2px 0 8px; }
 .agree { margin-top: 44px; }
@@ -169,7 +181,6 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
 
 /* ───────── Larger screens ───────── */
 @media (min-width: 720px) {
-  .frame { --w: 480px; }
   .details { grid-template-columns: repeat(3, 1fr); max-width: none; }
   .details > div { padding: 12px 24px; }
   .details > div + div { border-top: 0; border-inline-start: 1px solid var(--line); }
@@ -177,7 +188,6 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
   .inner { max-width: 600px; }
 }
 @media (min-width: 1200px) {
-  .frame { --w: 520px; }
   .drift { width: 28%; }
 }
 @media (max-height: 640px) and (max-width: 480px) {
@@ -195,3 +205,10 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
 /* share */
 .share { margin-top: 28px; width: min(100%, 240px); }
 .toast { min-height: 1.9em; margin-top: 10px; font-size: .9rem; color: var(--taupe); }
+
+/* short landscape screens (phones turned sideways) */
+@media (max-height: 520px) {
+  .gate-body { gap: 2cqw; padding-top: 14cqw; }
+  .seal { display: none; }
+  .gate .btn { min-height: 40px; }
+}
