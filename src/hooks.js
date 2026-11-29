@@ -20,20 +20,27 @@ export function useReveal(threshold = 0.15) {
   return [ref, shown]
 }
 
-// Writes scrollY to a CSS variable (one rAF-throttled listener). CSS decides how far things drift.
+// One rAF-throttled scroll listener. Writes --scroll (hero parallax) and --progress (edge thread)
+// directly on the elements that use them, so the rest of the page is never re-styled.
 export function useScrollVar(enabled = true) {
   useEffect(() => {
-    if (!enabled || reducedMotion()) return
-    const root = document.documentElement
-    let raf = 0
+    if (!enabled) return
+    const rm = reducedMotion()
+    let raf = 0, hero = null, thread = null
     const update = () => {
       raf = 0
       const y = window.scrollY
-      if (y < window.innerHeight * 1.6) root.style.setProperty('--scroll', y.toFixed(0))
+      hero = hero || document.querySelector('.hero')
+      thread = thread || document.querySelector('.thread')
+      if (!rm && hero && y < window.innerHeight * 1.6) hero.style.setProperty('--scroll', y.toFixed(0))
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (thread) thread.style.setProperty('--progress', (max > 0 ? Math.min(1, y / max) : 0).toFixed(4))
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf) }
   }, [enabled])
 }
 

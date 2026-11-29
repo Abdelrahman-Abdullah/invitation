@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
+
 // Fine gold line-work. Deliberately few shapes: a sprig, a blossom, a divider.
 
 const leaf = 'M0 0C7-9 20-9 28 0 20 9 7 9 0 0Z'
@@ -46,6 +48,45 @@ export function Divider() {
   return (
     <div className="divider" aria-hidden="true">
       <span /><Star /><span />
+    </div>
+  )
+}
+
+// Arch outline that draws itself. Path is computed from the measured size so the arc stays a true semicircle.
+export function ArchFrame() {
+  const ref = useRef(null)
+  const [s, setS] = useState({ w: 0, h: 0 })
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('ResizeObserver' in window)) return
+    const ro = new ResizeObserver(([e]) => setS({ w: e.contentRect.width, h: e.contentRect.height }))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const d = (i) => {
+    const x1 = i + 0.5, x2 = s.w - i - 0.5, r = (x2 - x1) / 2, b = s.h - i - 0.5, c = 5
+    return `M${x1} ${b - c}V${x1 + r}A${r} ${r} 0 0 1 ${x2} ${x1 + r}V${b - c}Q${x2} ${b} ${x2 - c} ${b}H${x1 + c}Q${x1} ${b} ${x1} ${b - c}`
+  }
+  return (
+    <svg ref={ref} className="frame-lines" aria-hidden="true" focusable="false">
+      {s.w > 0 && (
+        <>
+          <path className="draw" pathLength="1" d={d(0)} style={{ '--dd': '1.4s' }} stroke="var(--gold)" strokeOpacity=".55" />
+          <path className="draw" pathLength="1" d={d(8)} style={{ '--dd': '1.9s' }} stroke="var(--gold)" strokeOpacity=".28" />
+        </>
+      )}
+    </svg>
+  )
+}
+
+// A fine gold thread at the edge that grows with scroll and ends in a small blossom.
+export function Thread() {
+  return (
+    <div className="thread" aria-hidden="true">
+      <i className="thread-line" />
+      <svg className="thread-tip" viewBox="-13 -14 26 28" width="16" height="16" fill="none" stroke="var(--gold)" strokeWidth="1.4">
+        <Blossom x={0} y={0} s={1} />
+      </svg>
     </div>
   )
 }

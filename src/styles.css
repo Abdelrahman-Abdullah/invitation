@@ -94,12 +94,12 @@ img { max-width: 100%; }
   --w: min(88vw, max(440px, 52svh));
   container-type: inline-size;
   position: relative; width: var(--w);
-  border: 1px solid var(--line); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 10px 10px;
-  padding: 8px;
+  border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 10px 10px;
+  padding: 9px;
 }
 .frame-inner {
-  border: 1px solid rgba(184, 151, 90, .25); border-radius: calc(var(--w) / 2 - 8px) calc(var(--w) / 2 - 8px) 4px 4px;
-  padding: 21cqw 4cqw 10cqw; text-align: center; background: rgba(251, 247, 239, .55);
+  border-radius: calc(var(--w) / 2 - 9px) calc(var(--w) / 2 - 8px) 4px 4px;
+  padding: 21cqw 4cqw 10cqw; text-align: center;
 }
 .eyebrow { font-size: clamp(1.2rem, 4.6vw, 1.45rem); font-size: max(1.15rem, 5.4cqw); color: var(--gold-d); }
 .lead { font-size: clamp(1.1rem, 4.2vw, 1.35rem); line-height: 2.05; margin-top: 2px; color: var(--taupe); }
@@ -217,8 +217,6 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
 .address { display: flex; flex-direction: column; font: 400 1.15rem/1.8 Amiri, serif; font-style: normal; color: var(--ink); margin-bottom: 6px; }
 .address span:first-child { font-size: 1.3rem; }
 .address span + span { color: var(--taupe); }
-.quick .rise { animation-delay: calc((var(--d) - .9) * 1s); }
-.quick { animation-duration: .5s; }
 
 .maplinks { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; font-size: .95rem; color: var(--line); }
 .maplinks a { color: var(--taupe); padding: 6px 8px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; transition: color .4s; }
@@ -238,4 +236,36 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
 @supports not (height: 1svh) {
   .frame, .gate { --w: min(88vw, 440px); }
   .gate { --w: min(88vw, 440px, calc((100vh - 40px) / 1.42)); }
+}
+
+/* ───────── Finishing touches ───────── */
+/* 1. arch frame draws itself */
+.frame-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.frame-lines path { fill: none; stroke-width: 1; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawline 2.6s var(--ease-io) forwards; animation-delay: var(--dd, 0s); }
+@keyframes drawline { to { stroke-dashoffset: 0; } }
+
+/* 2. names written right-to-left */
+.hero .names span { animation: write var(--wl, 1.7s) var(--ease-io) both; animation-delay: var(--wd, 0s); }
+.hero .names em { animation: fade 1s ease 3.2s both; }
+@keyframes write { from { clip-path: inset(-25% -8% -25% 108%); } to { clip-path: inset(-25% -8% -25% -8%); } }
+
+/* 3. faint geometric star pattern on tinted bands */
+.band.tint { overflow: hidden; }
+.band.tint::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88' fill='none' stroke='%23b8975a' stroke-width='.8' stroke-opacity='.2'%3E%3Crect x='22' y='22' width='44' height='44'/%3E%3Crect x='22' y='22' width='44' height='44' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='9'/%3E%3Cpath d='M0 0l9 9M88 0l-9 9M0 88l9-9M88 88l-9-9M44 0v13M44 88v-13M0 44h13M88 44h-13'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 88%); mask-image: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 88%);
+}
+.band.tint > * { position: relative; }
+
+/* 5. scroll thread */
+.thread { position: fixed; top: 0; bottom: 0; right: 7px; width: 16px; z-index: 5; pointer-events: none; opacity: 0; animation: appear 1.4s ease 4.6s forwards; }
+.thread-line { position: absolute; top: 0; right: 7.5px; width: 1px; height: 100%; background: linear-gradient(var(--gold), rgba(184, 151, 90, .35)); transform-origin: top; transform: scaleY(var(--progress, 0)); }
+.thread-tip { position: absolute; top: 0; right: 0; transform: translateY(calc(var(--progress, 0) * (100vh - 16px))); }
+@keyframes appear { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .draw { animation: none; stroke-dashoffset: 0; }
+  .hero .names span, .hero .names em { animation: none; }
+  .thread { animation: none; opacity: 1; }
 }

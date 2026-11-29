@@ -4,27 +4,21 @@ import { reducedMotion, useScrollVar } from './hooks.js'
 import Reveal from './components/Reveal.jsx'
 import Countdown from './components/Countdown.jsx'
 import Opening from './components/Opening.jsx'
-import { Divider, Sprig } from './components/Ornaments.jsx'
+import { ArchFrame, Divider, Sprig, Thread } from './components/Ornaments.jsx'
 import { downloadStoryCard } from './storyCard.js'
 
-const SEEN = 'invitation-seen'
-const seenBefore = () => {
-  try {
-    if (new URLSearchParams(location.search).has('intro')) return false
-    return localStorage.getItem(SEEN) === '1'
-  } catch { return false }
-}
-const markSeen = () => { try { localStorage.setItem(SEEN, '1') } catch { /* private mode */ } }
 
-const Names = ({ className = '' }) => (
-  <p className={`names ${className}`}>
-    <span>عبدالرحمن</span><em>&amp;</em><span>إيمان</span>
-  </p>
+// `write`: the names are revealed right-to-left, as if being written by hand.
+const Names = ({ as: Tag = 'p', className = '', write = false }) => (
+  <Tag className={`names ${className}`}>
+    <span style={write ? { '--wd': '2s' } : undefined}>عبدالرحمن</span>
+    <em>&amp;</em>
+    <span style={write ? { '--wd': '3s', '--wl': '1.5s' } : undefined}>إيمان</span>
+  </Tag>
 )
 
 export default function App() {
-  const [quick] = useState(seenBefore)
-  const [phase, setPhase] = useState(quick ? 'open' : 'closed') // closed -> opening -> open
+  const [phase, setPhase] = useState('closed') // closed -> opening -> open
   useScrollVar(phase !== 'closed')
 
   useEffect(() => {
@@ -32,7 +26,6 @@ export default function App() {
   }, [phase])
 
   const open = () => {
-    markSeen()
     setPhase('opening')
     setTimeout(() => { setPhase('open'); window.scrollTo(0, 0) }, reducedMotion() ? 200 : 2600)
   }
@@ -55,25 +48,25 @@ export default function App() {
 
   return (
     <>
+      {phase !== 'closed' && <Thread />}
       {phase !== 'open' && <Opening phase={phase} onOpen={open} />}
       {phase !== 'closed' && (
-        <main className={`page ${quick ? 'quick' : ''}`}>
+        <main className={`page`}>
           <section className="hero">
             <div className="hero-bg" aria-hidden="true" />
             <div className="frame">
+              <ArchFrame />
               <div className="frame-inner">
                 <p className="eyebrow rise" style={{ '--d': 1.0 }}>بكل الحب والسرور</p>
                 <p className="lead rise" style={{ '--d': 1.2 }}>نتشرف بدعوتكم لمشاركتنا<br />فرحة عقد قراننا</p>
-                <h1 className="rise" style={{ '--d': 1.5 }}>
-                  <Names />
-                </h1>
-                <div className="rise" style={{ '--d': 1.8 }}><Divider /></div>
-                <p className="date-line rise" style={{ '--d': 1.9 }}>{EVENT.dateShort}</p>
+                <Names as="h1" write />
+                <div className="rise" style={{ '--d': 3.9 }}><Divider /></div>
+                <p className="date-line rise" style={{ '--d': 4.1 }}>{EVENT.dateShort}</p>
               </div>
               <div className="drift drift-a" aria-hidden="true"><Sprig className="sway" /></div>
               <div className="drift drift-b" aria-hidden="true"><Sprig className="sway alt" /></div>
             </div>
-            <button className="cue rise" style={{ '--d': 2.4 }} onClick={next} aria-label="تابع للأسفل">
+            <button className="cue rise" style={{ '--d': 4.6 }} onClick={next} aria-label="تابع للأسفل">
               <span />
             </button>
           </section>
