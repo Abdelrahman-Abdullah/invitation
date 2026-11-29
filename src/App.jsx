@@ -5,6 +5,16 @@ import Reveal from './components/Reveal.jsx'
 import Countdown from './components/Countdown.jsx'
 import Opening from './components/Opening.jsx'
 import { Divider, Sprig } from './components/Ornaments.jsx'
+import { downloadStoryCard } from './storyCard.js'
+
+const SEEN = 'invitation-seen'
+const seenBefore = () => {
+  try {
+    if (new URLSearchParams(location.search).has('intro')) return false
+    return localStorage.getItem(SEEN) === '1'
+  } catch { return false }
+}
+const markSeen = () => { try { localStorage.setItem(SEEN, '1') } catch { /* private mode */ } }
 
 const Names = ({ className = '' }) => (
   <p className={`names ${className}`}>
@@ -13,14 +23,19 @@ const Names = ({ className = '' }) => (
 )
 
 export default function App() {
-  const [phase, setPhase] = useState('closed') // closed -> opening -> open
+  const [quick] = useState(seenBefore)
+  const [phase, setPhase] = useState(quick ? 'open' : 'closed') // closed -> opening -> open
+  const [skipped, setSkipped] = useState(false)
   useScrollVar(phase !== 'closed')
 
   useEffect(() => {
     document.body.style.overflow = phase === 'open' ? '' : 'hidden'
   }, [phase])
 
+  const skip = () => { markSeen(); setSkipped(true); setPhase('open'); window.scrollTo(0, 0) }
+
   const open = () => {
+    markSeen()
     setPhase('opening')
     setTimeout(() => { setPhase('open'); window.scrollTo(0, 0) }, reducedMotion() ? 200 : 2600)
   }
@@ -43,9 +58,9 @@ export default function App() {
 
   return (
     <>
-      {phase !== 'open' && <Opening phase={phase} onOpen={open} />}
+      {phase !== 'open' && <Opening phase={phase} onOpen={open} onSkip={skip} />}
       {phase !== 'closed' && (
-        <main className="page">
+        <main className={`page ${quick || skipped ? 'quick' : ''}`}>
           <section className="hero">
             <div className="hero-bg" aria-hidden="true" />
             <div className="frame">
@@ -105,6 +120,9 @@ export default function App() {
               <h2>الموقع</h2>
               <div className="panel">
                 <p className="place">{EVENT.place}</p>
+                <address className="address">
+                  {EVENT.addressLines.map((l) => <span key={l}>{l}</span>)}
+                </address>
                 <p className="muted">يسعدنا أن نلقاكم في بيت من بيوت الله، فتكتمل بحضوركم الفرحة.</p>
                 <a className="btn" href={MAPS_URL} target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة</a>
                 <a className="btn ghost" href={GOOGLE_CAL_URL} target="_blank" rel="noopener noreferrer">أضف المناسبة إلى تقويمك</a>
@@ -120,6 +138,7 @@ export default function App() {
               <Names className="small" />
               <Divider />
               <button type="button" className="btn ghost share" onClick={share}>شارك الدعوة</button>
+              <button type="button" className="textlink" onClick={downloadStoryCard}>تنزيل بطاقة للمشاركة (صورة)</button>
               <p className="toast" role="status" aria-live="polite">{shared}</p>
             </div>
             <Sprig className="foot foot-a" />

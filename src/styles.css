@@ -212,3 +212,13 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
   .seal { display: none; }
   .gate .btn { min-height: 40px; }
 }
+
+/* address + skip + returning visitors */
+.address { display: flex; flex-direction: column; font: 400 1.15rem/1.8 Amiri, serif; font-style: normal; color: var(--ink); margin-bottom: 6px; }
+.address span:first-child { font-size: 1.3rem; }
+.address span + span { color: var(--taupe); }
+.skip { margin-top: 0; font-size: .85rem; }
+.gate .skip { margin-top: -1cqw; }
+.quick .rise { animation-delay: calc((var(--d) - .9) * 1s); }
+.quick { animation-duration: .5s; }
+@media (max-height: 520px) { .gate .skip { display: none; } }

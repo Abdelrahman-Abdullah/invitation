@@ -15,12 +15,16 @@ const CAL_END = START_TIME ? `${H + 2 >= 24 ? '20261208' : '20261207'}T${pad(END
 export const EVENT = {
   title: 'عقد قران عبدالرحمن وإيمان',
   place: 'مسجد السلام',
+  // Shown as written lines under the place name, and used as the calendar location.
+  addressLines: ['المحلة الكبرى', 'محلة أبو علي', 'أمام الصباحي'],
   dateText: 'الاثنين، ٧ ديسمبر ٢٠٢٦',
   dateShort: 'الاثنين ٧ ديسمبر ٢٠٢٦',
   timeText: 'عقب صلاة العشاء',
   details: (url) =>
-    'نتشرف بحضوركم ومشاركتنا فرحة عقد قران عبدالرحمن وإيمان.\nالموعد: عقب صلاة العشاء.\nالموقع: ' + url,
+    'نتشرف بحضوركم ومشاركتنا فرحة عقد قران عبدالرحمن وإيمان.\nالموعد: عقب صلاة العشاء.\nالعنوان: ' + EVENT.addressLines.join(' - ') + '\nالموقع: ' + url,
 }
+
+const calLocation = [EVENT.place, ...EVENT.addressLines.slice().reverse()].join('، ')
 
 // All-day event: Isha time varies, so "after Isha" lives in the description.
 export const GOOGLE_CAL_URL =
@@ -29,7 +33,7 @@ export const GOOGLE_CAL_URL =
     action: 'TEMPLATE',
     text: EVENT.title,
     dates: `${CAL_START}/${CAL_END}`,
-    location: EVENT.place,
+    location: calLocation,
     details: EVENT.details(MAPS_URL),
   }).toString()
 
@@ -48,7 +52,7 @@ export function downloadIcs() {
     START_TIME ? `DTSTART:${CAL_START}` : `DTSTART;VALUE=DATE:${CAL_START}`,
     START_TIME ? `DTEND:${CAL_END}` : `DTEND;VALUE=DATE:${CAL_END}`,
     'SUMMARY:' + esc(EVENT.title),
-    'LOCATION:' + esc(EVENT.place),
+    'LOCATION:' + esc(calLocation),
     'DESCRIPTION:' + esc(EVENT.details(MAPS_URL)),
     'URL:' + MAPS_URL,
     'END:VEVENT',
