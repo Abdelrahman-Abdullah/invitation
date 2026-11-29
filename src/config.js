@@ -1,6 +1,11 @@
 // Single source of truth for the event. Everything shown on the page comes from here.
 
 export const MAPS_URL = 'https://maps.app.goo.gl/TsrReGB65W12oUBq7'
+// Coordinates of the mosque (taken from the Google Maps link above).
+const LAT = 30.9747132
+const LNG = 31.1953558
+export const WAZE_URL = `https://waze.com/ul?ll=${LAT},${LNG}&navigate=yes`
+export const APPLE_MAPS_URL = `https://maps.apple.com/?ll=${LAT},${LNG}&q=${encodeURIComponent('مسجد السلام')}`
 // Optional: set the ceremony time as 'HH:MM' (24h, guest's local time), e.g. '20:00'.
 // While null the event is all-day and the countdown targets the start of 7 Dec.
 export const START_TIME = null
@@ -39,6 +44,14 @@ export const GOOGLE_CAL_URL =
 
 const esc = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n')
 
+// Reminders: all-day events alert at 9am the day before and 9am on the day; timed events 1 day and 2 hours before.
+function alarms() {
+  const triggers = START_TIME ? ['-P1D', '-PT2H'] : ['-PT15H', 'PT9H']
+  return triggers.flatMap((t) => [
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(EVENT.title), 'TRIGGER:' + t, 'END:VALARM',
+  ])
+}
+
 // Standard .ics so Apple Calendar / Outlook work too.
 export function downloadIcs() {
   const lines = [
@@ -55,6 +68,7 @@ export function downloadIcs() {
     'LOCATION:' + esc(calLocation),
     'DESCRIPTION:' + esc(EVENT.details(MAPS_URL)),
     'URL:' + MAPS_URL,
+    ...alarms(),
     'END:VEVENT',
     'END:VCALENDAR',
   ]

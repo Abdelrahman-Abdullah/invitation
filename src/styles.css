@@ -88,7 +88,7 @@ img { max-width: 100%; }
 
 /* ───────── Hero ───────── */
 .page { animation: fade 1s ease both; }
-.hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 40px 0 72px; overflow: hidden; }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 40px 0 72px; overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255, 252, 246, .95), transparent 72%), radial-gradient(ellipse 60% 40% at 50% 100%, rgba(201, 162, 156, .22), transparent 70%); }
 .frame {
   --w: min(88vw, max(440px, 52svh));
@@ -217,8 +217,25 @@ dd { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.5; color: var(--ink);
 .address { display: flex; flex-direction: column; font: 400 1.15rem/1.8 Amiri, serif; font-style: normal; color: var(--ink); margin-bottom: 6px; }
 .address span:first-child { font-size: 1.3rem; }
 .address span + span { color: var(--taupe); }
-.skip { margin-top: 0; font-size: .85rem; }
-.gate .skip { margin-top: -1cqw; }
 .quick .rise { animation-delay: calc((var(--d) - .9) * 1s); }
 .quick { animation-duration: .5s; }
-@media (max-height: 520px) { .gate .skip { display: none; } }
+
+.maplinks { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; font-size: .95rem; color: var(--line); }
+.maplinks a { color: var(--taupe); padding: 6px 8px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; transition: color .4s; }
+.maplinks a:hover { color: var(--gold-d); }
+.maplinks a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* fallbacks for older browsers (e.g. iOS < 16 without container units, < 15.4 without svh) */
+@supports not (width: 1cqw) {
+  .frame-inner { padding: clamp(64px, 17vw, 96px) 18px 44px; }
+  .bismillah { font-size: 1.3rem; }
+  .gate-body { gap: 14px; padding: 72px 24px 32px; }
+  .seal { width: 64px; height: 64px; font-size: 1.6rem; gap: 6px; }
+  .opening-names { font-size: 2.2rem; }
+  .private { font-size: 1rem; }
+  .gate .btn { width: 80%; }
+}
+@supports not (height: 1svh) {
+  .frame, .gate { --w: min(88vw, 440px); }
+  .gate { --w: min(88vw, 440px, calc((100vh - 40px) / 1.42)); }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { EVENT, MAPS_URL, GOOGLE_CAL_URL, downloadIcs } from './config.js'
+import { EVENT, MAPS_URL, WAZE_URL, APPLE_MAPS_URL, GOOGLE_CAL_URL, downloadIcs } from './config.js'
 import { reducedMotion, useScrollVar } from './hooks.js'
 import Reveal from './components/Reveal.jsx'
 import Countdown from './components/Countdown.jsx'
@@ -25,14 +25,11 @@ const Names = ({ className = '' }) => (
 export default function App() {
   const [quick] = useState(seenBefore)
   const [phase, setPhase] = useState(quick ? 'open' : 'closed') // closed -> opening -> open
-  const [skipped, setSkipped] = useState(false)
   useScrollVar(phase !== 'closed')
 
   useEffect(() => {
     document.body.style.overflow = phase === 'open' ? '' : 'hidden'
   }, [phase])
-
-  const skip = () => { markSeen(); setSkipped(true); setPhase('open'); window.scrollTo(0, 0) }
 
   const open = () => {
     markSeen()
@@ -58,9 +55,9 @@ export default function App() {
 
   return (
     <>
-      {phase !== 'open' && <Opening phase={phase} onOpen={open} onSkip={skip} />}
+      {phase !== 'open' && <Opening phase={phase} onOpen={open} />}
       {phase !== 'closed' && (
-        <main className={`page ${quick || skipped ? 'quick' : ''}`}>
+        <main className={`page ${quick ? 'quick' : ''}`}>
           <section className="hero">
             <div className="hero-bg" aria-hidden="true" />
             <div className="frame">
@@ -125,8 +122,13 @@ export default function App() {
                 </address>
                 <p className="muted">يسعدنا أن نلقاكم في بيت من بيوت الله، فتكتمل بحضوركم الفرحة.</p>
                 <a className="btn" href={MAPS_URL} target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة</a>
+                <p className="maplinks">
+                  <a href={WAZE_URL} target="_blank" rel="noopener noreferrer">Waze</a>
+                  <span aria-hidden="true">·</span>
+                  <a href={APPLE_MAPS_URL} target="_blank" rel="noopener noreferrer">خرائط Apple</a>
+                </p>
                 <a className="btn ghost" href={GOOGLE_CAL_URL} target="_blank" rel="noopener noreferrer">أضف المناسبة إلى تقويمك</a>
-                <button type="button" className="textlink" onClick={downloadIcs}>تنزيل ملف التقويم (iCal)</button>
+                <button type="button" className="textlink" onClick={downloadIcs}>تنزيل ملف التقويم مع تذكير (iCal)</button>
               </div>
             </div>
           </Reveal>
